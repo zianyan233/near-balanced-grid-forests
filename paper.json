@@ -1,0 +1,36 @@
+{
+  "title": "Near balance and exact separation fairness for grid two-forests",
+  "status": "preprint",
+  "date": "2026-12-31",
+  "version": "1.0.0",
+  "authors": [
+    "Yuanhongde Wang"
+  ],
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "license": "LicenseRef-AllRightsReserved-NoClaude",
+  "verification": "Lean 4.36.0, mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. All 25 modules exited 0 under warnings-as-errors. All 49 axiom reports use only propext, Classical.choice and Quot.sound. The finite switch, repair and entropy arguments, quantitative three-offset comparison from stratum data, and weighted probability comparison are verified. Grid instantiation, asymptotics and use of the smooth theorem are paper arguments. Three independent-check scripts exited 0.",
+  "problemSources": [
+    {
+      "label": "H. Chen, K. Munagala and G. S. Sankar, Balanced Spanning Tree Distributions Have Separation Fairness, SODA 2026, pp. 2337–2402",
+      "url": "https://doi.org/10.1137/1.9781611978971.84"
+    },
+    {
+      "label": "Author version, Definition 4: tree-weighted partitions",
+      "url": "https://arxiv.org/pdf/2509.15137v2#page=8"
+    },
+    {
+      "label": "Author version, section 6: exact separation fairness and Conjecture 1, p. 42",
+      "url": "https://arxiv.org/pdf/2509.15137v2#page=42"
+    },
+    {
+      "label": "Author version, Theorem 1: fixed-penalty separation fairness",
+      "url": "https://arxiv.org/pdf/2509.15137v2#page=4"
+    },
+    {
+      "label": "Cannon, Pegden and Tucker-Foltz, Lemma 12: central-edge splitting probability",
+      "url": "https://arxiv.org/pdf/2310.15152v3#page=11"
+    }
+  ],
+  "scope": "Uniform spanning two-forests on even-area rectangular grids, arbitrary aspect ratio. With m half the area and k the shorter side, the probability ratio p(m)/p(m−j) is 1/2 + O(j sqrt(log k/k)) for positive j=o(sqrt(k/log k)). This resolves Conjecture 1 and, via local comparison with a fixed positive penalty, gives constant separation fairness at exact balance for sufficiently large dimensions. The fixed-offset comparison extends to bounded widths. Two districts only."
+}

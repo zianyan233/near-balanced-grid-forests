@@ -1,0 +1,736 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\textheight}{8.8in}
+\setlength{\topmargin}{-.55in}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\spn}{\operatorname{sp}}
+\newcommand{\cut}{\partial}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\Fo}{\mathcal F}
+\newcommand{\E}{\mathbb E}
+\title{Near balance and exact separation fairness\\
+for grid two-forests}
+\author{Yuanhongde Wang}
+\date{Research preprint --- December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Choose a spanning forest with two trees uniformly on a rectangular grid
+with $2m$ vertices. If $p_s$ is the probability that the smaller tree
+has $s$ vertices, then $p_m/p_{m-j}$ tends to $1/2$ for every fixed
+positive $j$, uniformly in the aspect ratio as the shorter side grows.
+This proves Conjecture~1 of Chen, Munagala and Sankar. The two color
+orders explain the factor $1/2$. We also compare exact balance with
+any fixed positive exponential penalty for imbalance. Their marginals
+on a small linear number of marked vertices agree up to a vanishing
+error. In particular, the smooth separation theorem of the same authors
+gives constant separation fairness at exact balance. The proof finds
+many reversible leaf moves along a typical cut and controls their
+directional bias, without assuming that the cut length concentrates.
+\end{abstract}
+
+\section{The question}
+
+On the ordinary grid with $k$ rows, $n\ge k$ columns and
+$N=kn=2m$ vertices, consider an unordered partition into two
+nonempty connected sets $U,V$. Its weight is
+$\spn(U)\spn(V)$, where $\spn$ counts spanning trees of the induced
+graph. Thus drawing with these weights is equivalent to drawing a
+uniform \emph{spanning two-forest} and forgetting the edges. Cutting
+a uniformly chosen edge of a uniform spanning tree would give a
+different measure: each forest would receive an additional factor
+equal to the size of its edge boundary.
+
+Write $H_j$ for the number of such forests with smaller size $m-j$,
+$0\le j<m$. In the notation of Chen, Munagala and Sankar
+\cite[Definitions 3--4, Section~6]{cms},
+$p_{m-j}=H_j/\sum_i H_i$. Their Conjecture~1 asks for
+$p_m=\Theta(p_{m-j})$ for $j=1,2,3$. We use the smaller-size
+index $m-j$ of their second version. Their preceding question asks
+whether the two-district distribution at \emph{exact} balance keeps
+every specified pair of neighbors together with probability bounded
+away from zero. We address both questions.
+
+\begin{theorem}\label{th:main}
+Put $\eta_k=\sqrt{\log k/k}$. As $k\to\infty$, uniformly for $n\ge k$
+with $kn$ even and $1\le j=o(1/\eta_k)$,
+\[
+             \frac{p_m}{p_{m-j}}=\frac12+O(j\eta_k).
+\]
+For every fixed $j\ge1$ the two probabilities are within constant
+factors of each other even over all rectangles with $m>j$. The constants
+in this last assertion may depend on $j$.
+\end{theorem}
+
+For a forest $F$ let $I(F)$ be half the absolute difference of the
+component sizes. The smooth law has weight $\exp(-\lambda I(F))$
+per forest. In either law give the two trees the names red and blue
+in a uniformly random order. A marked observation reports the
+colors of a specified set $Q$ of vertices and the presence or absence
+of all forest edges incident to them. The marks need not be close
+together or far apart.
+
+\begin{theorem}\label{th:local}
+There is an absolute $c>0$ with the following property. For each fixed
+$\lambda>0$, write $q=e^{-\lambda}$. Uniformly in the same rectangles as
+$k\to\infty$,
+\[
+ \Pr_\lambda[I=0]=\frac{1-q}{1+q}+O_\lambda(\eta_k).
+\]
+For $|Q|\le ck$ the total variation distance between the marked
+observation under the smooth law and under the exact law
+$(I=0)$ is $O_\lambda(\eta_k)$.
+\end{theorem}
+
+\begin{corollary}\label{cor:fair}
+For two districts, the exactly balanced spanning tree distribution
+on even-area grids with both dimensions sufficiently large is
+$\alpha$-fair for an absolute $\alpha>0$.
+\end{corollary}
+\begin{proof}
+Use the fixed parameter $\lambda=1$. By
+\cite[Theorem~1]{cms}, for every edge the probability of its
+endpoints having the same color is at least $f_1>0$ under the smooth
+law. Mark the two endpoints and apply Theorem~\ref{th:local}.
+For all sufficiently large $k$ this gives $\alpha=f_1/2$.
+\end{proof}
+
+This argument does not send $\lambda$ to infinity or require a
+uniform lower bound in $\lambda$. Nor does it assert fairness at
+width one: on a path the middle edge is always cut at equality.
+
+\paragraph{Method and related work.}
+Kassel, Kenyon and Wu~\cite{kkw} study two-forest moments and
+inclusion probabilities. Cannon, Pegden and Tucker-Foltz~\cite{cpt}
+give a polynomial lower bound on exact balance and a sampling
+algorithm. Gallagher and Tapp~\cite{gt} give exact results on
+splittability of a spanning tree of a ladder. These are different
+from a comparison of successive two-forest masses. We use spanning trees to bound a reference count; the law of
+interest at a prescribed size is uniform on two-forests of that size.
+
+The proof is related to the pattern method for ratio limits
+\cite{kesten,madras,mp}. Here the graph is fixed during a move,
+the two trees cover it, and only the number of vertices of one
+color varies. Local patterns in the bulk do not suffice. We first
+force opportunities \emph{on the random interface}, using a count
+relative to spanning trees. Next we install active leaves without
+changing any colors. Finally, a different operation changes a single
+color. We weight the last moves symmetrically to account for the
+variable number of choices. There is no need to find a local
+balance-preserving repair at the edge whose fairness is tested.
+
+\section{Reference counts and location of the cut}
+
+Let $T$ denote the number of spanning trees of the grid.
+From now on a configuration has named colors. Write $\Fo_j$ for
+those with red volume $m+j$ and $X_j=|\Fo_j|$, taking $X_j=0$ for
+$|j|\ge m$. Thus
+\begin{equation}\label{eq:orders}
+ X_{-j}=X_j,\qquad X_0=2H_0,\qquad X_j=H_j\quad (1\le j<m).
+\end{equation}
+Let $\cut F$ be the set of \emph{all} grid edges of unlike colors
+and write $L=L(F)=|\cut F|$. Edges of $\cut F$ do not belong to $F$.
+
+\begin{lemma}\label{lem:tree}
+For $0\le j<m$, $X_j\le 2(j+1)T$. For all sufficiently large $k$,
+\[
+                         X_0\ge c_0 k^{-8}T
+\]
+with $c_0>0$ independent of $n$.
+\end{lemma}
+\begin{proof}
+Add any one cut edge, distinguishing the blue branch of size
+$s=m-j$. In a fixed tree the distinct branches of size $s\le N/2$
+obtained by deleting one edge are disjoint. Indeed two edge splits
+of a tree are compatible: one of the four intersections of their
+sides is empty, as is seen by deleting both edges. Proper nesting
+is ruled out by equal size, and overlapping sides cannot cover the
+whole tree. A given branch determines the deleted edge. This includes
+the two complementary branches when $s=N/2$. Consequently
+\[
+ X_j\le\sum_{F\in\Fo_j}L(F)\le (N/s)T\le 2(j+1)T.
+\]
+
+For the lower bound we use \cite[Lemma~12]{cpt}: any fixed horizontal
+central edge of a rectangle of length $b\ge k$ and even area splits
+a uniform spanning tree into equal parts with probability at least
+$1/(4bk^3)$. Here horizontal is the long direction, and splitting
+includes membership in the tree. Removing a \emph{fixed} edge on
+this event is injective. For $n\le 1024k^5+1$ this suffices with $b=n$.
+The dependence on length for longer strips needs attention.
+
+Choose $b\in\{1024k^5,1024k^5+1\}$ of the same parity as $n$ and take
+the middle $b$ columns. A horizontal central edge $e$ of this smaller
+rectangle is central in the large one too. Couple the two uniform
+trees by Wilson's algorithm~\cite{wilson} on the plane duals, rooted
+at the outer face, taking the complementary primal trees as in
+\cite[Lemma~5 and Section~3.1]{cpt}. Retain parallel dual edges.
+Start at the two bounded faces incident with $e$, skipping the
+second if already visited by the first loop erasure. Use the same
+two independent strings of walk directions in the two rectangles,
+then finish each tree in any Wilson order.
+
+Until exit through the top or bottom the unconstrained horizontal
+strip walk has vertical coordinate $Y\in\{1,\ldots,k-1\}$, with
+absorption at $0,k$. Let $X$ be horizontal displacement from its
+start. The function
+\[
+                        X^2+Y(k-Y)
+\]
+is harmonic in the interior. Stop on absorption, at $|X|\ge b/8$,
+or at time $t$, whichever comes first. Nonnegativity and the initial
+bound $k^2/4$ give probability at most $16k^2/b^2$ of reaching the
+lateral threshold before absorption by time $t$. Let $t$ increase.
+This bound applies to each full driving walk; stopping the second
+earlier at the first path causes no problem.
+
+Outside an event of probability at most $32k^2/b^2$, both walks
+use just the common central portion, including the same edges to
+the outer face. Thus the dual tree path between the faces of $e$
+is identical, even if it passes through the root. Subsequent walks
+cannot change that path. If $e$ splits the small tree, its dual is
+not a tree edge, and its addition closes the fundamental dual cycle.
+The primal edges dual to the cycle form precisely the cut of the
+tree minus $e$: the cut is a bond and all its edges except $e$ have
+duals in the dual tree. The large tree therefore has $e$ with the
+very same cut.
+
+A cut determines the coloring up to exchange, by propagation on
+the connected grid. All endpoints of this cut lie within $b/8+3$
+columns of the middle. The uncut left and right blocks in the small grid
+together contain more than half its vertices and so have opposite
+colors. The equal extensions of the two blocks preserve balance.
+The large-tree splitting probability is at least
+\[
+         \frac{1}{4bk^3}-\frac{32k^2}{b^2}\ \ge\ \frac{1}{8bk^3}.
+\]
+This proves the claim for arbitrary length.
+\end{proof}
+
+\begin{lemma}\label{lem:where}
+For $|j|\le N/6$ and configurations in $\Fo_j$ of cut size $L$,
+we have $k\le 3L$. Their cut endpoints are connected in the
+adjacency allowing diagonal steps and are contained in a common
+deterministic set $S=S(j,L)$ of at most $CkL$ vertices.
+\end{lemma}
+\begin{proof}
+A mixed column contributes at least one vertical cut edge. If both
+colors have a pure column then each row is mixed and $L\ge k$.
+Otherwise one color, of size at least $N/3$, is confined to mixed
+columns, so $L\ge n/3$.
+
+The boundary is a minimal nonempty edge cut because both color
+classes are connected. In the plane dual it is therefore a simple
+cycle, allowing a cycle of length two. Equivalently, each dual
+degree in the boundary is even and a proper cycle would yield a
+proper nonempty cut. If the cycle visits the outer face, list its
+edges starting there and ending on the return. Consecutive primal
+cut edges in this list touch a common bounded square. If there is
+no outer visit, break the cyclic list anywhere. This proves the
+connectivity assertion, and the columns containing endpoints have
+span $[u,v]$ with $v-u+1\le L+1$.
+
+If $n\le3(L+1)$ take the whole grid. Otherwise neither color fits in
+the span alone. The columns to its left and right therefore form two
+nonempty monochromatic runs of opposite colors. Numbering columns
+from one, the size of the left color divided by $k$ lies in
+$[u-1,v]$. It is either $(m+j)/k$ or $(m-j)/k$. Taking columns
+within $L+2$ of either of these two numbers proves the assertion.
+\end{proof}
+
+For any vertex set $S$, at most $8|S|T$ configurations, of
+\emph{any} volume, have a cut edge touching $S$. Add one such edge
+and record its endpoint in $S$, its direction and the color at
+the recorded endpoint. This observation will be used even when an
+operation changes the volume.
+
+\section{Creating many reversible sites}
+
+Fix a total order of the vertices. At a vertex $w$ with neighbors
+of both colors, designate the first neighbor of each color. Call
+$w$ \emph{active} if it is a leaf of its tree and is attached to
+one of these two neighbors. Its switch deletes this one incident
+tree edge and uses the other designated edge instead, changing
+the color of $w$ alone. The donor tree does not vanish: it contained
+at least the leaf and its parent. The switch is an involution because
+the neighbors keep their colors. No site other than $w$ or one of
+its grid neighbors can change activity, and $w$ stays active. The
+number of active sites is at most $2L$, since each touches the cut.
+
+\begin{lemma}[Local installation]\label{lem:patch}
+Suppose there is a monochromatic $3$ by $3$ square centered at $o$.
+Let $v$ be a nearest vertex of the other color in grid distance.
+There is a neighbor $w$ of $v$ where activity can be imposed by
+altering forest edges only inside the $3$ by $3$ box centered at $w$,
+clipped to the grid. No color changes.
+\end{lemma}
+\begin{proof}
+Call the color at $o$ blue. Some coordinate difference between $v$
+and $o$ has magnitude at least two. In that coordinate take two steps
+toward $o$, writing $v,w,z$ in order. Then $w,z$ are blue. For either
+perpendicular unit vector $t$, if $w+t$ exists then $z+t$ exists;
+it is blue since its distance to $o$ is at most
+$\operatorname{dist}(v,o)-1$. Thus every blue neighbor of $w$
+is connected locally to $z$ without using $w$: the only additional
+possibilities are blue $w+t$, with routes $w+t,z+t,z$.
+\[
+\begin{array}{ccccc}
+ & & w+t & \text{---} & z+t\\[-2pt]
+ & & & & |\\[-2pt]
+ v & \text{---} & w & \text{---} & z\\[-2pt]
+ & & & & |\\[-2pt]
+ & & w-t & \text{---} & z-t
+\end{array}
+\]
+The diagram shows the relevant horizontal edges and the two
+vertical detours at $z$, not prescribed tree edges.
+A missing side row is simply omitted.
+
+Remove $w$ from the blue tree. Every remaining blue component has a
+former tree neighbor of $w$. The displayed routes join all these
+neighbors, so add route edges between distinct components until the
+blue remainder is a tree. Attach $w$ to its first blue neighbor.
+There is a red neighbor $v$, so $w$ is active. The operation changes
+no edges except ones with both ends in the clipped box. Activity
+outside the box is unchanged, since even the colors inside were
+preserved.
+\end{proof}
+
+\begin{proposition}\label{prop:sites}
+There exist absolute $\delta,\gamma>0$ and $C<\infty$ such that for
+all sufficiently large $k$, $|j|\le N/6$ and $L\ge k/3$, at most
+\[
+                           C e^{-\gamma L}T
+\]
+configurations in $\Fo_j$ of cut size $L$ have fewer than $\delta L$
+active sites.
+\end{proposition}
+
+\begin{proof}
+We first create opportunities for Lemma~\ref{lem:patch}. A point
+requiring care is that a box met by a cut is not an independently
+chosen box.
+
+\paragraph{A tree estimate.}
+In a uniform spanning tree fix a $3$ by $3$ square. Condition on
+all edges having neither endpoint in the square. For each feasible
+conditioning, the conditional probability that the tree induces a
+connected graph on the square is at least $\rho=2^{-36}$. Indeed,
+complete by a fixed tree inside and one edge to each component of
+the exterior forest. Each component must touch the square because
+the conditioning was feasible. This completion is a tree and there
+are at most $36$ incident edges to specify. For $t$ prescribed
+pairwise nonadjacent disjoint squares the probability that none is
+internally connected is at most $(1-\rho)^t$: failures at the
+other squares depend only on the edges conditioned upon in the
+one-square argument. This is an iteration of a conditional bound,
+not independence.
+
+\paragraph{Tiles met by the cut.}
+Choose an integer $M$ with $128(1-\rho)^{M/3}<1/2$, then a fixed
+integer $D$ large enough to fit $M$ such separated squares strictly
+inside a $D$ by $D$ tile. For $k\ge D$ partition both axes into
+intervals of integer length in $[D,2D)$, by merging any final short
+remainder into the preceding interval. In each tile fix the $M$
+test squares, leaving a margin of at least one. They are separated
+even across tiles.
+
+Call a tile hit if it contains a cut endpoint. The $s$ hit tiles
+are connected for king moves on the tile array by
+Lemma~\ref{lem:where}, and
+\[
+                        L/(16D^2)\le s\le 2L.
+\]
+Indeed a tile contains at most $4D^2$ vertices, each incident to
+at most four cut edges. A connected set of $s$ hit tiles can be
+specified by a root tile meeting $S$ and a depth-first tour of a
+spanning tree of the set. This gives at most $|S|\,8^{2(s-1)}$
+possibilities, regardless of the length of the rectangle.
+
+Call a hit tile useful if at least one of its test squares is
+monochromatic. For configurations with fewer than $s/2$ useful
+tiles, add a cut edge, marking it with its direction and a color
+as above. The resulting spanning tree must fail all $M$ tests
+on at least $s/2-1\ge s/3$ hit tiles, for $k$ large enough that
+$s\ge6$. In fact an internally connected test square must have
+been monochromatic unless the added edge is internal to it.
+There is at most one such tile. For fixed $j,L,s$, union bounding
+over the tile sets, subsets of failing tiles and the marked edge,
+the number of configurations of this kind is at most
+\[
+ 8 |S|^2\,64^s\,2^s\,(1-\rho)^{Ms/3}\,T.
+\]
+Here the tests are now at \emph{fixed} locations in an
+unconditioned uniform spanning tree. Summing over $s$ gives
+$O(e^{-\gamma_1 L})T$ for some $\gamma_1>0$, since
+$|S|=O(kL)=O(L^2)$ and $D$ is an absolute constant.
+
+\paragraph{Many installations.}
+For each of the remaining configurations, at least $s/2$ tiles
+are useful. A center in a useful tile is within grid distance
+$4D$ of some vertex of the other color: use the hit endpoint or
+its neighbor across the cut. Choose a nearest such vertex anywhere
+in the rectangle. The installation box of Lemma~\ref{lem:patch}
+is within maximum-coordinate distance $4D+2$ of the chosen center.
+Greedily keep useful tiles at pairwise maximum-coordinate distance
+greater than $12$ in tile indices. Each choice discards at most
+$25^2$ candidates including itself. The resulting installation
+boxes are disjoint, with centers $w$ at cut endpoints, and there
+are at least
+\[
+                  s/1250\ \ge\ \alpha L,\qquad
+                  \alpha=(20000D^2)^{-1},
+\]
+of them. These operations can be performed successively: disjoint
+boxes preserve earlier installations and each local argument
+uses only the colors and the current tree property.
+
+Choose $\delta>0$ so that $2^{23}\delta<\alpha$ and let
+$h=\lfloor\delta L\rfloor$, positive for all sufficiently large $k$.
+Consider only inputs with fewer than $\delta L$ active sites, thus
+at most $h$. Use fixed orders to resolve all choices except the
+following. Form $h$ disjoint groups of $2^{23}$ available sites each,
+and install at one freely chosen site per group. This gives $2^{23h}$
+records per input. The output has at most $10h$ active sites, as
+each installation can change activity at at most nine vertices.
+
+For a fixed output, specify which of its active sites were selected,
+in at most $2^{10h}$ ways. Each selected site determines its clipped
+box. In site order specify the old internal forest edges of every
+box, at most $12$ bits each. This restores the input, including the
+coloring, and hence the groups and the choices. This argument also
+covers choices at already active sites. Every output has a cut
+touching $S$, so there are at most $8|S|T$ outputs. The count of
+these sparse inputs is at most $8|S|T\,2^{-h}$. Absorbing polynomial
+factors into the exponential proves the proposition.
+\end{proof}
+
+\section{Directional control and transport}
+
+Allow switches only at vertices in a fixed set $R$. Assume at most
+$\delta k/6$ vertices are forbidden, with $\delta$ as in
+Proposition~\ref{prop:sites}. For the allowed active sites let
+$d=d(F)$ count them and let $B=B(F)$ be their red count minus
+their blue count. We need both a lower bound on $d$ and a small
+value of $|B|/d$. In particular it is not enough to know that
+several moves in each direction are possible.
+
+\begin{lemma}\label{lem:tilt}
+Fix $|j|\le N/6$, $L\ge k/3$, and a subset $U$ of one checkerboard
+class. Let $B_U$ be red minus blue among active sites in $U$. For
+$e>0$, the number of $F\in\Fo_j$ with $L(F)=L$ and $|B_U|>eL$
+is at most
+\[
+                   16 |S(j,L)| T\,\exp(-e^2L/4).
+\]
+\end{lemma}
+
+\begin{proof}
+Enlarge to the family of configurations of \emph{any} volume and
+cut size having at most $2L$ active sites in $U$ and at least one
+active site in $U\cap S(j,L)$. This contains every configuration
+in question with $|B_U|>eL$, by Lemma~\ref{lem:where}. Its size
+is at most $8|S(j,L)|T$ by the marked-edge encoding.
+
+The enlarged family is closed under the switches in $U$. The set
+of active sites there is invariant because no two of its vertices
+are neighbors. The switches commute: they change distinct incident
+edges and each sees unchanged neighbor colors. In every orbit with
+$b$ active sites in $U$, the signs on those sites run once through
+the $2^b$ possible sign vectors. Indeed all subsets may be flipped
+and distinct subsets give distinct colors. Under the uniform law
+on this orbit,
+\[
+            \E\exp(t B_U)=(\cosh t)^b\le \exp(t^2 L),
+\]
+using $\cosh t\le e^{t^2/2}$ and $b\le2L$. Taking $t=e/2$ for
+one tail and $-e/2$ for the other proves the bound. In particular
+we did not condition fair signs on a prescribed component size.
+\end{proof}
+
+For a switch at an allowed active vertex $w$ write $F^w$ for the
+result and assign it weight
+\[
+                     \frac{1}{\max\{d(F),d(F^w)\}}.
+\]
+Let $u(F)$ sum these weights over blue sites (increasing red volume)
+and $v(F)$ over red sites. Both are zero when $d=0$. In general
+$u+v\le1$, and $|d(F^w)-d(F)|\le4$ by locality. For either direction
+with $b$ available switches the weight sum is between $b/(d+4)$
+and $b/d$ if $d>0$. Consequently if
+\begin{equation}\label{eq:regular}
+                           |B|+4\le a d,
+\end{equation}
+then $|2u-1|,|2v-1|\le a$.
+
+\begin{lemma}\label{lem:error}
+There is an $a=O(\eta_k)$, independent of $R,n,j$, such that
+for every $|j|\le N/6$ at most $O(T k^{-13})$ configurations of
+$\Fo_j$ violate \eqref{eq:regular}.
+\end{lemma}
+\begin{proof}
+Let $r=\lfloor k/3\rfloor$, $e=10\sqrt{\log r/r}$ and
+$a=6e/\delta$. For large $k$ we have $eL\ge4$ and
+$e^2L/4\ge 17\log L$ for $L\ge r$, since $(\log x)/x$ decreases
+there. Off the sparse set of Proposition~\ref{prop:sites},
+$d\ge\delta L-\delta k/6\ge\delta L/2$. Apply Lemma~\ref{lem:tilt}
+to $R$ intersected with each checkerboard class. Off the two tails
+we have $|B|\le2eL$, so \eqref{eq:regular} holds.
+
+For clarity, the following loose constants suffice for the count at
+each $L$. For large $k$ the first, non-useful-tile bound in
+Proposition~\ref{prop:sites} is at most $T/L^{14}$, and
+$2^{-\lfloor\delta L\rfloor}\le L^{-17}$. The common marked-edge
+bound $8|S|T$ is at most $L^3 T$. The latter bound multiplied by
+$2^{-\lfloor\delta L\rfloor}+4\exp(-e^2 L/4)$ pays for all remaining
+exceptions. Thus $6T/L^{14}$ suffices. Sum over integers $L\ge r$.
+\end{proof}
+
+An event $A$ is called preserved if each allowed switch preserves
+membership. Write $x_j=x_j(A)=|\Fo_j\cap A|$ and let $b_j$ count
+failures of \eqref{eq:regular} in $\Fo_j\cap A$. Exact reversibility
+gives
+\[
+            \sum_{F\in\Fo_j\cap A} u(F)
+            =\sum_{G\in\Fo_{j+1}\cap A} v(G).
+\]
+This equality pairs a configuration \emph{and the marked site} with
+the reverse pair. On each exception the deviation of twice either
+weight sum from one is at most one. We obtain the unrestricted
+finite inequality
+\begin{equation}\label{eq:flux}
+             |x_{j+1}-x_j|
+          \le a(x_j+x_{j+1})+b_j+b_{j+1}.
+\end{equation}
+Even for a rare event the error is additive, not a conditional error
+estimate based on dividing by its probability.
+
+\section{From the finite inequality to the two laws}
+
+Let $M_0=X_0$. By Lemmas~\ref{lem:tree} and~\ref{lem:error},
+$b_j=O(k^{-5}M_0)\le aM_0$ throughout $|j|\le N/6$. This is the
+only place where the polynomial scale of the central lower bound
+matters.
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+For $0\le j\le N/6$ with $8ja\le1$ we claim, even with any preserved
+event,
+\begin{equation}\label{eq:local}
+                         |x_j-x_0|\le 8ja M_0 .
+\end{equation}
+Indeed $x_0\le M_0$. Whenever the bound is known at $i<j$,
+$x_i\le2M_0$. Write $D_i=|x_{i+1}-x_i|$. By \eqref{eq:flux},
+$D_i\le a(4M_0+D_i)+2aM_0$, giving $D_i\le8aM_0$ when $a\le1/4$.
+Summing proves the claim. With the sure event, \eqref{eq:orders}
+now proves the ratio assertion. In particular if $a\le1/48$ and
+$j=1,2,3$, the unordered ratio lies between $1/3$ and $1$ and
+differs from $1/2$ by at most $24a$.
+
+It remains to justify the fixed-$j$ comparison on strips of bounded
+height. The upper bound $X_j\le 2(j+1)T$ holds everywhere. For a
+lower bound fix $k,j$ and take $b=2j+4$ or $2j+5$ according to the
+parity of $n$. For $n\ge b$ use the central $b$ columns; $bk$ is
+even. Fix a Hamilton path snaking through them column by column.
+Mark the edge after the first $bk/2-j$ vertices. The two pieces
+contain the entire first and last column, respectively, since
+each has at least $k$ vertices. In a uniform tree, condition on
+the edges with neither end in this slab. There is a completion
+using the path and attaching each exterior component once to the
+adjacent end column. This has conditional probability at least
+$2^{-4bk}$ by the incident-edge count. Removing the fixed edge
+gives the required sizes, since equally many columns were added at
+both ends. This gives $H_j\ge2^{-4bk}T$ and the argument also works
+for $j=0$. For $n<b$ there are only finitely many possibilities at
+fixed $j$ and a full-grid snake gives positive counts whenever
+$m>j$. Only finitely many heights remain outside the asymptotic
+assertion, proving the comparison.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:local}]
+Forbid the marked vertices and all their neighbors. This removes
+at most $5|Q|$ vertices, so $c=\delta/30$ suffices. Every event
+of the marked observation is preserved.
+
+First suppose $A$ is invariant under global color exchange.
+Then $x_{-j}=x_j$. Use the sums
+\[
+ W_A=\sum_{j=0}^{m-1}q^j x_j,\quad
+ Z_A=2W_A-x_0,\quad B_A=\sum_{j=0}^{m-1}q^j b_j .
+\]
+For the sure event omit the subscript. In the central range the
+lemma for exceptions gives a geometric sum
+$O_\lambda(k^{-5}M_0)$. Outside it, $b_j\le X_j\le2(j+1)T$ by
+Lemma~\ref{lem:tree}, so the remaining sum is
+$O_\lambda((N+1)q^{N/6}T)=o(k^{-5}M_0)$ since $N\ge k^2$.
+Thus $B_A\le B=O_\lambda(k^{-5}M_0)$ uniformly in $A$.
+
+Set $x_m=b_m=0$. Subtracting the shifted sums gives
+\[
+ (1-q)W_A-x_0=\sum_{j=0}^{m-1}q^{j+1}(x_{j+1}-x_j).
+\]
+By \eqref{eq:flux},
+\begin{equation}\label{eq:abel}
+ |(1-q)Z_A-(1+q)x_0|
+ \le 2(1+q)(a W_A+B_A).
+\end{equation}
+In particular $M_0\le W\le Z$. Applying \eqref{eq:abel} to the
+sure event and dividing by $(1+q)Z$ proves the formula for the
+probability $M_0/Z$ of exact balance. Applying it to $A$ and
+subtracting $x_0/M_0$ times the sure-event estimate gives
+\[
+ \left|\frac{Z_A}{Z}-\frac{x_0}{M_0}\right|
+ \le \frac{4(1+q)}{1-q}\left(a+\frac{B}{Z}\right)
+ =O_\lambda(\eta_k).
+\]
+For a general marked event, replace its indicator by the average
+of itself and its color exchange. This preserves both probabilities.
+The averaged indicator is half the sum of the indicators of the
+union and the intersection of the two events, both invariant and
+preserved. The same bound follows, uniformly over the event, proving
+the total variation assertion.
+\end{proof}
+
+The use of local observations is essential. For instance the
+event of exact balance itself distinguishes the two full laws with
+a probability gap tending to $2q/(1+q)$. The same estimates give
+constant fairness under any fixed additive
+tolerance, including three: use \eqref{eq:local} at the finitely
+many levels for the event that the specified neighbors have the
+same color. Also, upper bounds on rare events under a fixed positive
+penalty transfer to equality at a constant multiplicative cost,
+since equality has probability bounded below. In particular the
+exponential upper bound for simultaneous separation in
+\cite[Theorem~9]{cms} transfers under its spacing and growth
+hypotheses (pairwise distances at least their $\gamma+1$, with the
+number of edges $o(\sqrt N)$). For growing numbers of edges the constant prefactor
+is absorbed in the exponent; for bounded numbers one can use
+Corollary~\ref{cor:fair}. Nothing here addresses more than two
+districts.
+
+\section{Checks and formal scope}
+
+\paragraph{Counts.}
+Some small values of the unordered counts are as follows.
+\begin{center}
+\small
+\begin{tabular}{c|rrrr}
+grid & $H_0$ & $H_1$ & $H_2$ & $H_3$\\ \hline
+$2\times6$ &260&260&526&300\\
+$3\times4$ &377&508&714&974\\
+$4\times4$ &10660&15392&19324&19360\\
+$5\times6$ &3728945899&6898818688&6948374656&7588327020\\
+$6\times6$ &1310620694176&2391418243992&2498363244512&2521240931192
+\end{tabular}
+\end{center}
+The calculation processes vertices a column at a time, storing the
+colored connectivity classes on the frontier. Insert either color
+and any subset of the at most two backward edges of that color,
+rejecting cycles. A class leaving the frontier must be the last of
+its color, which then cannot return. At termination require one
+tree per color. The red-volume generating polynomial is kept by
+integer packing with base $2^{3N+1}$, larger than the number of
+partial color and edge assignments. Each final colored forest has
+a unique history. The middle coefficient alone must be halved.
+
+The accompanying programs compare this recurrence with edge-subset
+enumeration and induced Laplacian cofactors on six small boards.
+They check switch reversals, sign counts and marked flows with
+exact arithmetic, local installations including simultaneous
+ones, cut locations, extension of central cuts, and finite-horizon
+walk inequalities. These are checks, not evidence used to infer
+a limit.
+
+\paragraph{Lean.}
+The formal verification is scoped. A configuration is represented
+by a Boolean coloring and a symmetric subrelation of grid adjacency,
+with both colors present, monochromatic edges, same-color connectivity
+and the induced-subgraph degree test for acyclicity. The development
+proves the switch involution and its locality, local tree repair
+and installation in a clipped square chart, a simultaneous packing
+and decoding bound, the exponential sign estimate for separated
+sites and the reversible flow inequality. It also proves a finite
+walk barrier and a product bound for trials admitting local completions.
+
+In particular \texttt{Contour.Pair.Data.comparison} proves the
+finite three-offset estimates from explicit stratum data. These
+include a reference tree count $T\le r^{10}X_0$, the coverage and
+size bounds for the windows, missed-tile estimates and installation
+codes, not a hypothesis about adjacent layer ratios.
+\texttt{Contour.Pair.local\_law} bounds the error of the doubled
+one-sided sum in terms of weighted exceptions. The grid realization
+of all these data is on paper: this includes the dual coupling,
+identification of tree and partition counts, construction and
+enumeration of tiles, selection and indexing of the disjoint boxes,
+and the asymptotic bounds that give the hypotheses. The limiting
+claims, color symmetrization and application of the smooth fairness
+theorem are not asserted as end-to-end Lean theorems.
+
+For the connection to the finite estimates, take one stratum per
+cut length $L$ and use $r=\lfloor k/3\rfloor$. In the notation of
+the code, the directed-edge list consists of all edges starting
+in $S(j,L)$. Its size times $2T$ is at most $L^3T$ for large
+$k$. The missed set consists of the configurations with fewer
+than half the hit tiles useful. For the remaining sparse inputs use
+the installation code from Proposition~\ref{prop:sites}; a clipped
+box has twelve internal edge slots, padding unused positions.
+Specifically, $d<\delta L/2$ implies fewer than $\delta L$ active
+sites before exclusions. With these inputs the finite proof sums
+$6T/L^{14}$ using a reciprocal telescoping bound; $T\le r^{10}X_0$
+follows from Lemma~\ref{lem:tree} for large $k$.
+
+\paragraph{Disclosure.}
+This is an AI-assisted research preprint, not a peer-reviewed
+publication. AI assistance included development of the arguments,
+formalization, programming, drafting and editing. No claim of
+priority is made.
+
+\clearpage
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{cpt}
+S. Cannon, W. Pegden and J. Tucker-Foltz.
+Sampling balanced forests of grids in polynomial time.
+\emph{STOC}, 1676--1687, 2024. DOI: 10.1145/3618260.3649699.
+Full version: arXiv:2310.15152v3, 2026, Lemmas~5 and~12.
+\bibitem{cms}
+H. Chen, K. Munagala and G. S. Sankar.
+Balanced spanning tree distributions have separation fairness.
+\emph{SODA}, 2337--2402, 2026. DOI: 10.1137/1.9781611978971.84.
+Full version: arXiv:2509.15137v2, 2026, Theorems~1 and~9,
+Section~6, Conjecture~1, p.~42.
+\bibitem{gt}
+M. Gallagher and K. Tapp.
+Balanced spanning trees of the 2-by-$N$ grid.
+arXiv:2508.10614v2, 2025.
+\bibitem{kkw}
+A. Kassel, R. Kenyon and W. Wu.
+Random two-component spanning forests.
+\emph{Ann. Inst. H. Poincar\'e Probab. Statist.}
+51(4), 1457--1464, 2015. DOI: 10.1214/14-AIHP625.
+\bibitem{kesten}
+H. Kesten. On the number of self-avoiding walks.
+\emph{J. Math. Phys.} 4, 960--969, 1963.
+DOI: 10.1063/1.1704022.
+\bibitem{madras}
+N. Madras. A pattern theorem for lattice clusters.
+\emph{Ann. Comb.} 3, 357--384, 1999. DOI: 10.1007/BF01608793.
+\bibitem{mp}
+N. Madras and J. Peters.
+On the ratio limit theorem for lattice clusters.
+arXiv:2612.09165v1, 2026.
+\bibitem{wilson}
+D. B. Wilson.
+Generating random spanning trees more quickly than the cover time.
+\emph{STOC}, 296--303, 1996. DOI: 10.1145/237814.237880.
+\end{thebibliography}
+\end{document}

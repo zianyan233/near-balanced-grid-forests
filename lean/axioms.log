@@ -1,0 +1,100 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Checking Pair.lean
+'Contour.Pair.back_path' depends on axioms: [propext, Quot.sound]
+'Contour.Pair.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pair.lean: exit 0
+Checking Switch.lean
+'Contour.Pair.available' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contour.Pair.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contour.Pair.local_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+Switch.lean: exit 0
+Checking Degree.lean
+'Contour.Pair.num_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contour.Pair.plus_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contour.Pair.minus_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Degree.lean: exit 0
+Checking Tilt.lean
+'Contour.Pair.tilted_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tilt.lean: exit 0
+Checking Tail.lean
+'Contour.Pair.tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contour.Pair.visible_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail.lean: exit 0
+Checking Conductance.lean
+'Contour.Pair.pay_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contour.Pair.flow_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contour.Pair.nearly_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+Conductance.lean: exit 0
+Checking Layers.lean
+'Contour.Pair.mass_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contour.Pair.flow_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contour.Pair.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Layers.lean: exit 0
+Checking Band.lean
+'Contour.Pair.band_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Band.lean: exit 0
+Checking Injection.lean
+Injection.lean: exit 0
+Checking Join.lean
+'Contour.Pair.recover' depends on axioms: [propext, Quot.sound]
+'Contour.Pair.visible_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Join.lean: exit 0
+Checking Plant.lean
+'Contour.plant_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Plant.lean: exit 0
+Checking Stratum.lean
+'Contour.Pair.Stratum.estimate_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stratum.lean: exit 0
+Checking Strip.lean
+'Contour.Pair.Strip.layer_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contour.Pair.Strip.one_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+Strip.lean: exit 0
+Checking Compare.lean
+'Contour.Pair.Strip.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contour.Pair.Strip.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contour.Pair.Strip.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compare.lean: exit 0
+Checking Smooth.lean
+'Contour.abel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contour.two_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
+Smooth.lean: exit 0
+Checking Fair.lean
+'Contour.Pair.weighted_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contour.Pair.local_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fair.lean: exit 0
+Checking Extend.lean
+'Contour.Acyclic.insert_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contour.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extend.lean: exit 0
+Checking Repair.lean
+'Contour.Pair.detour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contour.Pair.repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Repair.lean: exit 0
+Checking Square.lean
+'Contour.Patch.bypass' does not depend on any axioms
+'Contour.Patch.installation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Square.lean: exit 0
+Checking Batch.lean
+'Contour.Pair.perform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contour.Pair.batch_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Batch.lean: exit 0
+Checking Packing.lean
+'Contour.Pair.Packing.retrieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contour.Pair.Packing.discount' depends on axioms: [propext, Classical.choice, Quot.sound]
+Packing.lean: exit 0
+Checking Barrier.lean
+'Contour.Walk.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contour.Walk.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contour.Walk.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Barrier.lean: exit 0
+Checking Squares.lean
+'Contour.Trials.failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Squares.lean: exit 0
+Checking Price.lean
+'Contour.Pair.Stratum.cut_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contour.payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price.lean: exit 0
+Checking Assembly.lean
+'Contour.Pair.Data.sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contour.Pair.Data.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+Assembly.lean: exit 0
