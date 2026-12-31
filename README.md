@@ -1,5 +1,7 @@
 # Near balance and exact separation fairness for grid two-forests
 
+[Zenodo archive](https://doi.org/10.5281/zenodo.25842001)
+
 **Yuanhongde Wang · Research preprint · December 2026 · v1.0.0**
 
 [Paper (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex) · [Proof scope](STATUS.md) · [Lean replay](lean/axioms.log) · [Exact checks](verification/verify.log)

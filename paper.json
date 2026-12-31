@@ -32,5 +32,7 @@
       "url": "https://arxiv.org/pdf/2310.15152v3#page=11"
     }
   ],
-  "scope": "Uniform spanning two-forests on even-area rectangular grids, arbitrary aspect ratio. With m half the area and k the shorter side, the probability ratio p(m)/p(m−j) is 1/2 + O(j sqrt(log k/k)) for positive j=o(sqrt(k/log k)). This resolves Conjecture 1 and, via local comparison with a fixed positive penalty, gives constant separation fairness at exact balance for sufficiently large dimensions. The fixed-offset comparison extends to bounded widths. Two districts only."
+  "scope": "Uniform spanning two-forests on even-area rectangular grids, arbitrary aspect ratio. With m half the area and k the shorter side, the probability ratio p(m)/p(m−j) is 1/2 + O(j sqrt(log k/k)) for positive j=o(sqrt(k/log k)). This resolves Conjecture 1 and, via local comparison with a fixed positive penalty, gives constant separation fairness at exact balance for sufficiently large dimensions. The fixed-offset comparison extends to bounded widths. Two districts only.",
+  "doi": "10.5281/zenodo.25842001",
+  "zenodoDoi": "10.5281/zenodo.25842001"
 }
